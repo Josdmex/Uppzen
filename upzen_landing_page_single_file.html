@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Upzen — Produtos em destaque</title>
+  <meta name="description" content="Upzen — Divulgação de produtos afiliados. Produtos selecionados com ofertas e links de afiliado." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-grad: linear-gradient(180deg, #f8f9fb 0%, #f3f5f7 40%, #ffffff 100%);
+      --silver-100: #f3f6f8;
+      --silver-200: #e9eef3;
+      --accent: #bcc3c9; /* subtle silver accent */
+      --glass: rgba(255,255,255,0.6);
+      --text: #0b1220;
+      --muted: #5b6470;
+      --radius: 14px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg-grad);
+      color:var(--text);
+      line-height:1.45;
+      font-size:16px;
+    }
+
+  .thumb {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    overflow: hidden; /* impede imagem de sair pra fora */
+  }
+
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* preenche sem distorcer */
+    border-radius: 10px;
+    display: block;
+  }
+
+    a{color:inherit;text-decoration:none}
+
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 0;}
+    .brand{display:flex;gap:12px;align-items:center;}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#ffffff,#e6eaee);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(11,18,32,0.06);font-weight:700;color:var(--text);border:1px solid rgba(11,18,32,0.04);}
+    .brand h1{font-size:18px;margin:0}
+    nav{display:flex;gap:18px;align-items:center}
+    .nav-link{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--muted)}
+    .nav-link:hover{background:rgba(11,18,32,0.03);color:var(--text)}
+
+    .nav-toggle{display:none;background:transparent;border:none}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:36px 0}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.6));border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(7,12,20,0.06);border:1px solid rgba(11,18,32,0.04)}
+    .kicker{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--silver-200);font-weight:600;margin-bottom:14px}
+    .hero h2{margin:0 0 12px 0;font-size:28px}
+    .hero p{margin:0 0 18px 0;color:var(--muted)}
+    .cta-row{display:flex;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:#fff;border:1px solid rgba(11,18,32,0.06);font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(180deg,#eaf0f6,#ffffff);box-shadow:0 6px 18px rgba(11,18,32,0.06)}
+
+    .preview{border-radius:12px;padding:18px;background:linear-gradient(180deg,#fbfdff,#ffffff);border:1px solid rgba(11,18,32,0.03);}
+    .preview .image{height:180px;border-radius:10px;background:linear-gradient(135deg,#eef2f5,#f8fbff);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+
+    .products{margin:28px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6));padding:16px;border-radius:14px;border:1px solid rgba(11,18,32,0.04);box-shadow:0 6px 20px rgba(11,18,32,0.04);}
+    .card .thumb{height:160px;border-radius:10px;background:linear-gradient(135deg,#f6f8fa,#eef3f7);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;margin-bottom:12px}
+    .card h3{margin:0 0 6px 0;font-size:18px}
+    .price{font-weight:700;color:var(--text)}
+    .meta{color:var(--muted);font-size:14px;margin-bottom:12px}
+    .card .actions{display:flex;gap:8px}
+
+    .about{background:linear-gradient(180deg,#ffffff,#fbfcfd);padding:20px;border-radius:14px;border:1px solid rgba(11,18,32,0.03);margin-bottom:18px}
+
+    footer{color:var(--muted);padding:28px 0;text-align:center}
+
+    @media (max-width:980px){.hero{grid-template-columns:1fr;}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.container{padding:18px}nav{display:none}.nav-toggle{display:inline-block}.grid{grid-template-columns:1fr}.hero h2{font-size:22px}}
+
+    .muted{color:var(--muted)}
+    .badge{font-size:12px;padding:6px 8px;border-radius:999px;background:var(--silver-200);display:inline-block}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"><img src="upzen.png" alt="" width="100%"></div>
+        <div>
+          <h1>Upzen</h1>
+          <div class="muted" style="font-size:12px">Produtos em destaque — afiliados</div>
+        </div>
+      </div>
+
+      <nav aria-label="Menu principal">
+        <a class="nav-link" href="#inicio">Início</a>
+        <a class="nav-link" href="#produtos">Produtos</a>
+        <a class="nav-link" href="#sobre">Sobre</a>
+      </nav>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" id="navToggle">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <section id="inicio" class="hero">
+        <div class="hero-card">
+          <span class="kicker">Lançamento</span>
+          <h2>Upzen — Ofertas selecionadas para você</h2>
+          <p>Encontre os melhores produtos com links de afiliado confiáveis. Atualizamos as ofertas diariamente para você aproveitar o melhor custo-benefício.</p>
+
+          <div class="cta-row">
+            <button class="btn btn-primary" onclick="scrollToSection('produtos')">Ver produtos</button>
+            <a class="btn ghost" href="#sobre">Como funciona</a>
+          </div>
+
+          <div style="margin-top:18px;font-size:14px;color:var(--muted)">Dica: clique em "Ver oferta" para abrir o link do afiliado em nova aba.</div>
+        </div>
+
+        <aside class="preview">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <div>
+              <div class="badge">Mais popular</div>
+              <div style="font-weight:700;margin-top:8px">New Magic imperial sword remote control</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:700">R$389,99</div>
+              <div class="muted" style="font-size:13px">Á vista</div>
+            </div>
+          </div>
+
+          <div class="thumb">
+            <img src="Espada.jpeg" alt="">
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+            <a class="btn" href="#" onclick="openAffiliate(event,'https://s.click.aliexpress.com/e/_c44v6T2J')" target="_blank" rel="noopener noreferrer">Ver oferta</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="produtos" class="products">
+        <h2 style="margin:6px 0 12px 0">Produtos em destaque</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="thumb">
+              <img src="Espada.jpeg" alt="">
+            </div>
+            <h3>New Magic imperial sword remote control </h3>
+            <div class="meta">Espada voadora estilo Drone</div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div class="price">R$389,99 </div>
+                <div class="muted" style="font-size:13px">Parcelas em até 12x</div>
+              </div>
+              <div class="actions">
+                <button class="btn" onclick="openAffiliate(event,'https://s.click.aliexpress.com/e/_c44v6T2J')">Ver oferta</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb">
+              <img src="drone1.jpeg" alt="">
+            </div>
+            <h3>GT8 Drone 4K Professional </h3>
+            <div class="meta">Drone Profissional com Câmera de Alta Qualidade</div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div class="price">R$149,02</div>
+                <div class="muted" style="font-size:13px">Frete grátis</div>
+              </div>
+              <div class="actions">
+                <button class="btn" onclick="openAffiliate(event,'https://s.click.aliexpress.com/e/_c3mCehbp')">Ver oferta</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb">
+              <img src="Espada2.jpeg" alt="">
+            </div>
+            <h3>Collectible Cosplay Katana Sword Prop Toys</h3>
+            <div class="meta">Espada que sai Faísca</div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div class="price">R$286,89 </div>
+                <div class="muted" style="font-size:13px">Frete grátis</div>
+              </div>
+              <div class="actions">
+                <button class="btn" onclick="openAffiliate(event,'https://s.click.aliexpress.com/e/_c3Ndxisn')">Ver oferta</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="sobre" class="about">
+        <h3>Como o Upzen funciona</h3>
+        <p class="muted">Upzen é um curador de ofertas para afiliados. Eu seleciono produtos com base em custo-benefício, avaliações e reputação da loja. Ao clicar em "Ver oferta" você será redirecionado(a) ao parceiro que fornece o produto; se a compra for completada, eu recebo uma comissão como afiliado — sem custo adicional para você.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <strong>Upzen</strong> — Divulgação de produtos afiliados</div>
+      <div style="font-size:13px;margin-top:6px">Feito com carinho • Tema prata claro</div>
+    </footer>
+  </div>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    navToggle && navToggle.addEventListener('click', ()=>{
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      if(!expanded){
+        const menu = document.createElement('div');
+        menu.id = 'mobile-menu';
+        menu.style.position='fixed';menu.style.top='68px';menu.style.right='18px';menu.style.background='white';menu.style.border='1px solid rgba(11,18,32,0.06)';menu.style.padding='12px';menu.style.borderRadius='10px';menu.style.boxShadow='0 10px 30px rgba(11,18,32,0.06)';
+        menu.innerHTML = '<a href="#inicio" class="nav-link" style="display:block;padding:8px">Início</a><a href="#produtos" class="nav-link" style="display:block;padding:8px">Produtos</a><a href="#sobre" class="nav-link" style="display:block;padding:8px">Sobre</a>';
+        document.body.appendChild(menu);
+      } else {
+        const menu = document.getElementById('mobile-menu');
+        menu && menu.remove();
+      }
+    });
+
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    function openAffiliate(event, url){
+      event && event.preventDefault();
+      window.open(url, '_blank', 'noopener');
+    }
+
+    document.addEventListener('click', (ev)=>{
+      const menu = document.getElementById('mobile-menu');
+      if(!menu) return;
+      const target = ev.target;
+      if(!menu.contains(target) && target !== navToggle){
+        menu.remove();navToggle && navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  </script>
+</body>
+</html>
